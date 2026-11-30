@@ -130,6 +130,15 @@ def main():
     releases = list(spec["releases"])
     recs = {rel: {r["name"].upper(): r for r in map(json.loads, open(META / "releases" / rel / "variables.jsonl"))}
             for rel in releases}
+    # Compare the documentation as corrected (metadata/corrections.jsonl): HINTS 7's caregiving and
+    # sunburn universes are NCI's copy errors, not changes. Only universe corrections exist here.
+    corrections = META / "corrections.jsonl"
+    for c in (map(json.loads, open(corrections)) if corrections.exists() else []):
+        if c["target"].get("field") == "/universe":
+            for rel in c["target"].get("releases", releases):
+                rec = recs.get(rel, {}).get(c["target"]["name"].upper())
+                if rec and rec.get("universe") == c["original"]:
+                    rec["universe"] = c["corrected"]
     links, candidates, counts = [], collections.defaultdict(list), []
     for ra, rb in zip(releases, releases[1:]):
         common = sorted(set(recs[ra]) & set(recs[rb]))

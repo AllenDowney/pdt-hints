@@ -1,6 +1,6 @@
 {
  "pdt_version": "0.2.7",
- "inputs_sha256": "cf5d37a4e7882f3b9fb3cc3991f9f43bc408ba1fbbe6f0b901f9ce1f05c28f3e",
+ "inputs_sha256": "b65de8d94a1309248bb11337bc6a3fabbd522d6c9f939e3fb69697fca32b5e07",
  "generator_sha256": "51ee29c7fe01cff38a99fa945fed4206710ce9fe23c8c5eed12521755b89fc5d",
  "dataset": "hints",
  "max_tokens": 20000,
@@ -207,38 +207,38 @@
     {
      "path": "shards/table/hints7.part3.jsonl",
      "form": "jsonl",
-     "variables": 50,
-     "tokens": 19514
+     "variables": 48,
+     "tokens": 19336
     },
     {
      "path": "shards/table/hints7.part4.jsonl",
      "form": "jsonl",
      "variables": 53,
-     "tokens": 19333
+     "tokens": 19439
     },
     {
      "path": "shards/table/hints7.part5.jsonl",
      "form": "jsonl",
-     "variables": 50,
-     "tokens": 19178
+     "variables": 48,
+     "tokens": 19416
     },
     {
      "path": "shards/table/hints7.part6.jsonl",
      "form": "jsonl",
-     "variables": 54,
-     "tokens": 19516
+     "variables": 52,
+     "tokens": 19217
     },
     {
      "path": "shards/table/hints7.part7.jsonl",
      "form": "jsonl",
      "variables": 55,
-     "tokens": 19273
+     "tokens": 19421
     },
     {
      "path": "shards/table/hints7.part8.jsonl",
      "form": "jsonl",
-     "variables": 85,
-     "tokens": 14888
+     "variables": 91,
+     "tokens": 16736
     },
     {
      "path": "shards/table/hints7.part9.jsonl",
@@ -250,7 +250,7 @@
      "path": "shards/table/hints7.part1.txt",
      "form": "txt",
      "variables": 282,
-     "tokens": 19238
+     "tokens": 19242
     },
     {
      "path": "shards/table/hints7.part2.txt",
@@ -323,23 +323,23 @@
  "across_releases": [
   {
    "path": "variables.part1.txt",
-   "variables": 372,
-   "tokens": 19178
+   "variables": 373,
+   "tokens": 19176
   },
   {
    "path": "variables.part2.txt",
-   "variables": 324,
-   "tokens": 19244
+   "variables": 323,
+   "tokens": 19222
   },
   {
    "path": "variables.part3.txt",
-   "variables": 293,
-   "tokens": 19273
+   "variables": 291,
+   "tokens": 19251
   },
   {
    "path": "variables.part4.txt",
-   "variables": 41,
-   "tokens": 2490
+   "variables": 33,
+   "tokens": 1919
   }
  ]
 }
