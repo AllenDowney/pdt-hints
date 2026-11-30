@@ -43,3 +43,11 @@ link_notes:
     hints6->hints7: >
       AgeGrpB is derived from Age. In the data (checked 2026-11-29), HINTS 7 has 482 respondents with Age -7
       ("Web partial - Question Never Seen") and HINTS 6 has none; NCI's documents don't explain the difference.
+
+# Measures by hand, keyed by name in capitals (STANDARD.md §4.1). Added 2026-11-29.
+measures:
+  HHID:
+    measure: identifier
+    author: "Claude (PublicDataToolkit Task 81)"
+    date: "2026-11-29"
+    note: "The household ID: unique and never missing in each cycle's file (checked), one respondent per household."

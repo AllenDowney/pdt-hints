@@ -317,6 +317,14 @@ def main():
                                     meta.variable_value_labels.get(cols[name]))
             recs.append(rec)
             report += rep
+        # Measures set by hand (build/slice.yaml `measures`): only where a tool needs one, such as the
+        # household ID, which identifies a row in every cycle (checked: unique and never missing).
+        for rec in recs:
+            m = (spec.get("measures") or {}).get(rec["name"].upper())
+            if m:
+                rec["measure"] = m["measure"]
+                rec["provenance"]["fields"]["measure"] = {"origin": "hand", "author": m["author"],
+                                                         "date": m["date"], "note": m["note"]}
         write_jsonl(META / "releases" / release / "variables.jsonl", recs)
         all_records += recs
         del frame
