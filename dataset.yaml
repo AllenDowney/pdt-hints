@@ -11,7 +11,7 @@ publisher:
   url: "https://www.cancer.gov/"
 url: "https://hints.cancer.gov/"
 description: "HINTS is the National Cancer Institute's cross-sectional survey of US adults about how they find and use health and cancer information, how they see cancer risk, and what they know and do about their health. NCI has fielded it every few years since 2003, and every two years since HINTS 6 (2022); its population is adults aged 18 and older in the civilian noninstitutionalized population, who answer on paper by mail (HINTS 5, Cycle 4, in 2020) or on paper or the web (HINTS 6 and 7)."
-citation: "National Cancer Institute. Health Information National Trends Survey (HINTS), [cycle, such as HINTS 7] ([year fielded]) public-use dataset. https://hints.cancer.gov/ (accessed [date])."
+citation: "NCI gives no citation; its reuse policy asks you to credit the National Cancer Institute as the source, for example: National Cancer Institute, Health Information National Trends Survey (HINTS), [cycle, such as HINTS 7] ([year fielded]) public-use dataset, https://hints.cancer.gov/."
 # Terms are decided by a person, never by an agent or this template (STANDARD.md §8).
 # Quote what the terms pages say in `summary`, then have a person set each field
 # to ship or build-only and fill reviewed_by and reviewed_on. `unknown` blocks
@@ -19,28 +19,33 @@ citation: "National Cancer Institute. Health Information National Trends Survey 
 terms:
   url: "https://hints.cancer.gov/data/download-data.aspx"
   summary: >
-    What the sources say (saved as hints-download-data-2026-11-20 and nci-reuse-policy-2026-11-20).
-    The download page has no login, registration or data use agreement. It asks users to "review
-    the following suggestions on how to use HINTS data and then click 'Continue'", and the zips are
-    plain links. NCI "recommends users consider the following provisions": "Do not present or
-    publish data that may enable a respondent to be identified. This includes publication of small
-    cell sizes"; "Do not attempt to link nor permit others to link the data with individually
-    identified records in another database"; "Do not attempt to learn the identity of any person
-    whose data are contained in the supplied file(s)"; and if an identity is discovered
-    inadvertently, don't use it, notify ncihints@mail.nih.gov, and tell no one else. An email
-    address is optional ("not a requirement for data access"). The page says nothing about
-    redistributing the files. NCI's reuse policy (cancer.gov/policies/copyright-reuse): "Unless
-    otherwise indicated, all text within National Cancer Institute (NCI) products is free of
-    copyright and may be reused without our permission. Credit the National Cancer Institute as
-    the source." The files were prepared for NCI by its contractor, Westat. Controlled-access HINTS
-    files (HINTS-SEER, the data linkage projects) need approval and aren't used here.
+    NCI's HINTS download page needs no login, registration or data use agreement. It asks users to
+    "review the following suggestions on how to use HINTS data", and says NCI "recommends users
+    consider the following provisions": "Do not present or publish data that may enable a respondent
+    to be identified. This includes publication of small cell sizes"; "Do not attempt to link nor
+    permit others to link the data with individually identified records in another database"; "Do
+    not attempt to learn the identity of any person whose data are contained in the supplied
+    file(s)"; and, if an identity is discovered inadvertently, don't use it, notify
+    ncihints@mail.nih.gov, and tell no one else. The page says nothing about redistributing the
+    files. NCI's reuse policy (cancer.gov/policies/copyright-reuse) says: "Unless otherwise
+    indicated, all text within National Cancer Institute (NCI) products is free of copyright and may
+    be reused without our permission. Credit the National Cancer Institute as the source."
+    Controlled-access HINTS files (HINTS-SEER, the data linkage projects) need approval and aren't
+    used here.
+  basis: >
+    The public-use files and their documentation are NCI's publications, which works of the US
+    government are not protected by copyright (17 U.S.C. 105); NCI's reuse policy says text in NCI
+    products may be reused with credit to NCI, and the download page states no restriction on
+    redistribution, so the data, the documentation and pdt-hints's records of them may be shared,
+    crediting NCI as the source. A caveat: the files and documentation were prepared for NCI by its
+    contractor, Westat, and a contractor's work isn't always a work of the government; this reading
+    treats them as NCI's publication, as NCI distributes them.
   data: ship
   documentation: ship
   metadata: ship
   llm_processing: allowed
   reviewed_by: Allen Downey
-  reviewed_on: '2026-11-20'
-  notice: "Source: National Cancer Institute, Health Information National Trends Survey (HINTS), public-use data. Users must not publish anything that could identify a respondent, including small cells, must not link the data to identified records, and must not attempt to identify anyone."
+  reviewed_on: '2026-11-29'
 dimensions:
   wave:
     label: "year"

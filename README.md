@@ -12,9 +12,7 @@ The National Cancer Institute's nationally representative survey of US adults ab
 
 ## Terms of use
 
-The terms are at https://hints.cancer.gov/data/download-data.aspx. Downloads need no login or registration. NCI asks users not to publish anything that could identify a respondent, including small cells, not to link the data to identified records, and not to try to learn anyone's identity; NCI text is free of copyright, with credit to NCI. Allen Downey reviewed the terms on 2026-11-20: the metadata, the documentation and the common-format data ship, with this notice:
-
-> Source: National Cancer Institute, Health Information National Trends Survey (HINTS), public-use data. Users must not publish anything that could identify a respondent, including small cells, must not link the data to identified records, and must not attempt to identify anyone.
+Downloads need no login or registration. NCI recommends that users not publish anything that could identify a respondent, including small cells, not link the data to identified records, and not try to learn anyone's identity. Its reuse policy asks for credit to NCI as the source. pdt-hints shares the documentation and its records of it as NCI's publication, a work of the US government; the files were prepared for NCI by Westat, a caveat recorded with the basis. The terms, as reviewed on 2026-11-29, are in [`dataset.yaml`](dataset.yaml).
 
 What the sources say is quoted in [`dataset.yaml`](dataset.yaml).
 
