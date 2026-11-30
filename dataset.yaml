@@ -12,7 +12,7 @@ publisher:
 url: "https://hints.cancer.gov/"
 description: "HINTS is the National Cancer Institute's cross-sectional survey of US adults about how they find and use health and cancer information, how they see cancer risk, and what they know and do about their health. NCI has fielded it every few years since 2003, and every two years since HINTS 6 (2022); its population is adults aged 18 and older in the civilian noninstitutionalized population, who answer on paper by mail (HINTS 5, Cycle 4, in 2020) or on paper or the web (HINTS 6 and 7)."
 citation: "National Cancer Institute, Health Information National Trends Survey (HINTS), [cycle, such as HINTS 7] ([year fielded]) public-use dataset, https://hints.cancer.gov/."
-citation_note: "NCI gives none; it asks to be credited as the source (its reuse policy), and this is one way to do that."
+citation_note: "NCI gives none; it asks to be credited as the source (its reuse policy), and this is one way to do that"
 # Terms are decided by a person, never by an agent or this template (STANDARD.md §8).
 # Quote what the terms pages say in `summary`, then have a person set each field
 # to ship or build-only and fill reviewed_by and reviewed_on. `unknown` blocks
