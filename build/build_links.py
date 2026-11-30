@@ -93,11 +93,15 @@ def code_differences(a, b, ra, rb):
 def compare(a, b):
     """The reasons a and b aren't identical items, or [] if they are."""
     why = []
-    if question(a) != question(b):
+    # Question text only where both cycles have it: a weight or a recode has none, and its label
+    # is compared below as the label.
+    if (a.get("questions") and b.get("questions")) and question(a) != question(b):
         why.append("question text")
     if norm(strip_number(a.get("label"))) != norm(strip_number(b.get("label"))):
         why.append("label")
-    if norm(a.get("universe")) != norm(b.get("universe")):
+    # A universe one cycle's codebook doesn't give isn't compared (STANDARD.md §5.2): a blank in
+    # HINTS 6 against "All Survey Participants" in HINTS 7 is a gap, not a change.
+    if a.get("universe") and b.get("universe") and norm(a.get("universe")) != norm(b.get("universe")):
         why.append("universe")
     if a.get("storage_type") != b.get("storage_type"):
         why.append("storage type")
@@ -115,6 +119,12 @@ def compare(a, b):
     return why
 
 
+# Variables whose values only mean something within one cycle: the household ID, and the
+# variance stratum and cluster (VAR_STRATUM codes mean different strata in each cycle; VAR_CLUSTER
+# numbers clusters 1 to 50 within a cycle). Not linked, so nothing suggests matching them across cycles.
+CYCLE_SPECIFIC = {"HHID", "VAR_STRATUM", "VAR_CLUSTER", "STRATUM"}
+
+
 def main():
     spec = yaml.safe_load((ROOT / "build" / "slice.yaml").read_text())
     releases = list(spec["releases"])
@@ -127,7 +137,7 @@ def main():
         citation, source = OVERVIEW[rb]
         for key in common:
             a, b = recs[ra][key], recs[rb][key]
-            if "identifier" in (a.get("measure"), b.get("measure")):
+            if "identifier" in (a.get("measure"), b.get("measure")) or key in CYCLE_SPECIFIC:
                 candidates[(ra, rb)].append((a["name"], ["identifier, not linked"]))
                 continue
             why = compare(a, b)
@@ -153,13 +163,21 @@ def main():
             if why and not relations:
                 candidates[(ra, rb)].append((a["name"], why))
                 continue
+            if "storage type" in why:
+                quotes.append(f"Stored as {a.get('storage_type')} in {ra} and {b.get('storage_type')} in {rb}, so NCI's "
+                              "merge code, which matches the same name and format, wouldn't treat them as one.")
+                unlisted = [w for w in unlisted if w != "storage type"]
             if unlisted:
                 quotes.append("Also different: " + ", ".join(unlisted) + ".")
+            extra = (spec.get("link_notes") or {}).get(key, {}).get(f"{ra}->{rb}")
+            if extra:
+                quotes.append(" ".join(extra.split()))
             if a["name"] != b["name"]:
                 relations.append("renamed")
-            note = ("NCI's merge code matches HINTS variables by name. " + (
+            note = ("NCI's merge code matches HINTS variables that have the same name and format. " + (
                 "Same question text, label (without its item number), universe, and valid codes and labels in both "
-                "cycles; missing codes differ at most in wording or occurrence." if not why else
+                "cycles; missing codes differ at most in wording or occurrence." + (" " + " ".join(quotes) if quotes else "")
+                if not why else
                 "The documentation differs, so this says NCI kept the name and what changed, not that the two can "
                 "be combined. " + " ".join(quotes)))
             links.append({

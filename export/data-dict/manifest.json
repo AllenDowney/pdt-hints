@@ -1,6 +1,6 @@
 {
  "pdt_version": "0.2.6",
- "inputs_sha256": "f07de3b4d7ab9f61e45a14a74ffa77ba5c5799f050c78c03d4a49cb3be41e5f7",
+ "inputs_sha256": "8efa1866a965ed9231b38a99251799da87ba1d9ce9ba2dfc65b91a76a214f5f8",
  "generator_sha256": "2fcd048f45b3dea8a69792e087e403eaa4d25e6b00d13b71730d62c9c9357e63",
  "dataset": "hints",
  "spec": "0.1.0",
@@ -19,7 +19,7 @@
    "provenance_fields": 1649,
    "numeric_code_labels": 352,
    "missing_codes": 927,
-   "links": 522,
+   "links": 515,
    "derived": 156
   },
   "hints6": {
@@ -30,7 +30,7 @@
    "provenance_fields": 1814,
    "numeric_code_labels": 400,
    "missing_codes": 1434,
-   "links": 522,
+   "links": 515,
    "derived": 156
   },
   "hints7": {
@@ -41,7 +41,8 @@
    "provenance_fields": 1783,
    "numeric_code_labels": 389,
    "missing_codes": 1335,
-   "links": 522,
+   "corrections": 2,
+   "links": 515,
    "derived": 156
   }
  }

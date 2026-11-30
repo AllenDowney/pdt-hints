@@ -10,6 +10,7 @@ sources:
   - id: hints5-cycle4-stata
     title: "HINTS 5, Cycle 4 (2020), Stata file and documentation (HINTS5_Cycle4_STATA_20250225.zip)"
     kind: data
+    lists_only_occurring_codes: true   # NCI's codebooks print a missing code only where a respondent has it (-5 in CancerLotOfEffort)
     format: stata
     url: "https://hints.cancer.gov/dataset/HINTS5_Cycle4_STATA_20250225.zip"
     path: data/raw/HINTS5_Cycle4_STATA_20250225.zip
@@ -23,6 +24,7 @@ sources:
   - id: hints6-stata
     title: "HINTS 6 (2022), Stata file and documentation (HINTS6_STATA_20250731.zip)"
     kind: data
+    lists_only_occurring_codes: true   # NCI's codebooks print a missing code only where a respondent has it (-5 in CancerLotOfEffort)
     format: stata
     url: "https://hints.cancer.gov/dataset/HINTS6_STATA_20250731.zip"
     path: data/raw/HINTS6_STATA_20250731.zip
@@ -37,6 +39,7 @@ sources:
   - id: hints7-stata
     title: "HINTS 7 (2024), Stata file and documentation (HINTS7_STATA_20250731.zip)"
     kind: data
+    lists_only_occurring_codes: true   # NCI's codebooks print a missing code only where a respondent has it (-5 in CancerLotOfEffort)
     format: stata
     url: "https://hints.cancer.gov/dataset/HINTS7_STATA_20250731.zip"
     path: data/raw/HINTS7_STATA_20250731.zip

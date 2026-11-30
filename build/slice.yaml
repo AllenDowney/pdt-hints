@@ -26,3 +26,20 @@ releases:
     data: hints7_public.dta
     codebook: HINTS 7 Public Codebook.txt
     source: hints7-stata
+
+# Notes added to a link's note, for facts in the data that the codebook comparison can't show
+# (checked in the data, dated).
+link_notes:
+  AGE:
+    hints6->hints7: >
+      In the data (checked 2026-11-29): HINTS 7 has 482 respondents with Age -7 ("Missing data (Web partial -
+      Question Never Seen)") and HINTS 6 has none, though HINTS 6 has 334 such respondents for IncomeRanges.
+      NCI's documents don't explain the difference; Age is missing for 8.4% of HINTS 7 and 1.6% of HINTS 6.
+  AGEGRPA:
+    hints6->hints7: >
+      AgeGrpA is derived from Age. In the data (checked 2026-11-29), HINTS 7 has 482 respondents with Age -7
+      ("Web partial - Question Never Seen") and HINTS 6 has none; NCI's documents don't explain the difference.
+  AGEGRPB:
+    hints6->hints7: >
+      AgeGrpB is derived from Age. In the data (checked 2026-11-29), HINTS 7 has 482 respondents with Age -7
+      ("Web partial - Question Never Seen") and HINTS 6 has none; NCI's documents don't explain the difference.

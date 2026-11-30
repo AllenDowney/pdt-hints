@@ -255,8 +255,12 @@ def build_record(release, year, entry, col, source, codebook_path, stata_labels=
         rec["values"] = values
     if listed_codes:
         rec["valid_range"] = {"min": min(listed_codes), "max": max(listed_codes)}
-        fields["valid_range"] = RULE_LISTING
-        rec["notes"] = f"The codebook lists each value with the label {sorted(listing)[0]!r}."
+        # The listing is every value that occurs (C5 checks its counts against the data), so the
+        # range is observed, not a limit NCI documents.
+        fields["valid_range"] = {"origin": "data_file", "source": source,
+                                 "note": "The lowest and highest values that occur. The codebook lists every observed "
+                                         f"value under the label {sorted(listing)[0]!r}; the rule hints_value_listing "
+                                         "keeps the range and drops the listing."}
     missing = {v["code"] for v in values if v["kind"] != "valid"}
 
     n = sum(c for code, c in counts.items() if code not in missing and code != ".")
