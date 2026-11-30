@@ -3,12 +3,15 @@
 standard_version: "0.1"
 id: hints
 title: "Health Information National Trends Survey (HINTS)"
+short_title: HINTS
+kind: survey
 publisher:
   name: "National Cancer Institute (NCI), National Institutes of Health"
+  short_name: NCI
   url: "https://www.cancer.gov/"
 url: "https://hints.cancer.gov/"
-description: "The National Cancer Institute\u0027s nationally representative survey of US adults about access to and use of health and cancer information, cancer risk perceptions and health behaviors, fielded in cycles since 2003."
-citation: "National Cancer Institute. Health Information National Trends Survey (HINTS), public-use datasets: HINTS 5 Cycle 4 (2020), HINTS 6 (2022) and HINTS 7 (2024). https://hints.cancer.gov/"
+description: "HINTS is the National Cancer Institute's cross-sectional survey of US adults about how they find and use health and cancer information, how they see cancer risk, and what they know and do about their health. NCI has fielded it every few years since 2003, and every two years since HINTS 6 (2022); its population is adults aged 18 and older in the civilian noninstitutionalized population, who answer on paper by mail (HINTS 5, Cycle 4, in 2020) or on paper or the web (HINTS 6 and 7)."
+citation: "National Cancer Institute. Health Information National Trends Survey (HINTS), [cycle, such as HINTS 7] ([year fielded]) public-use dataset. https://hints.cancer.gov/ (accessed [date])."
 # Terms are decided by a person, never by an agent or this template (STANDARD.md §8).
 # Quote what the terms pages say in `summary`, then have a person set each field
 # to ship or build-only and fill reviewed_by and reviewed_on. `unknown` blocks
@@ -41,7 +44,7 @@ terms:
 dimensions:
   wave:
     label: "year"
-    note: "One cycle per release, named by NCI (HINTS 7); the wave is the year it was fielded."
+    note: "One release per HINTS cycle, named as NCI names it (HINTS 7); the wave is the year the cycle was fielded. Each cycle is a separate sample of adults."
 design:
   weights: [PERSON_FINWT0]
   strata: VAR_STRATUM
@@ -50,17 +53,65 @@ design:
     prefix: PERSON_FINWT
     n: 50
     method: jk1
-    note: "PERSON_FINWT1 to PERSON_FINWT50, jackknife minus one (the survey overview's 'Final Sample and Replicate Weights for Jackknife Replication'). VAR_STRATUM and VAR_CLUSTER are for Taylor series instead."
+  note: >
+    NCI's Survey Overview & Data Analysis Recommendations for each cycle: PERSON_FINWT0 is the final
+    sample weight, for population estimates; PERSON_FINWT1 to PERSON_FINWT50 are replicate weights for
+    standard errors by jackknife replication; VAR_STRATUM and VAR_CLUSTER are the stratum and cluster
+    for Taylor series linearization instead. To combine two cycles, NCI's merge code makes a new final
+    weight and 100 new replicate weights (the HINTS 7 overview, "Merging HINTS Survey Iterations"), so
+    each cycle's own weights aren't for a stacked file.
 releases:
   - id: "hints5-cycle4"
     label: "HINTS 5, Cycle 4 (2020), updated February 2025"
     status: current
     sources: [hints5-cycle4-stata]
+    design:
+      weights: [PERSON_FINWT0]
+      strata: VAR_STRATUM
+      psu: VAR_CLUSTER
+      replicates:
+        prefix: PERSON_FINWT
+        n: 50
+        method: jk1
+      note: >
+        PERSON_FINWT0 is the final sample weight, PERSON_FINWT1 to PERSON_FINWT50 the jackknife replicate
+        weights, and VAR_STRATUM and VAR_CLUSTER the stratum and cluster for Taylor series linearization (NCI's
+        Survey Overview & Data Analysis Recommendations for this cycle). In this file VAR_STRATUM has 2 values, high- and low-minority areas (stored as 1 and 2), VAR_CLUSTER
+        runs from 1 to 50, and PERSON_FINWT0 sums to 253.8 million (counted in the data, 2026-11-29). To combine
+        cycles, NCI's merge code makes new weights for the combined file.
   - id: "hints6"
     label: "HINTS 6 (2022), updated August 2025"
     status: current
     sources: [hints6-stata]
+    design:
+      weights: [PERSON_FINWT0]
+      strata: VAR_STRATUM
+      psu: VAR_CLUSTER
+      replicates:
+        prefix: PERSON_FINWT
+        n: 50
+        method: jk1
+      note: >
+        PERSON_FINWT0 is the final sample weight, PERSON_FINWT1 to PERSON_FINWT50 the jackknife replicate
+        weights, and VAR_STRATUM and VAR_CLUSTER the stratum and cluster for Taylor series linearization (NCI's
+        Survey Overview & Data Analysis Recommendations for this cycle). In this file VAR_STRATUM has 4 values, high- and low-minority by rural and urban areas (stored as 1 to 4), VAR_CLUSTER
+        runs from 1 to 50, and PERSON_FINWT0 sums to 258.4 million (counted in the data, 2026-11-29). To combine
+        cycles, NCI's merge code makes new weights for the combined file.
   - id: "hints7"
     label: "HINTS 7 (2024), updated August 2025"
     status: current
     sources: [hints7-stata]
+    design:
+      weights: [PERSON_FINWT0]
+      strata: VAR_STRATUM
+      psu: VAR_CLUSTER
+      replicates:
+        prefix: PERSON_FINWT
+        n: 50
+        method: jk1
+      note: >
+        PERSON_FINWT0 is the final sample weight, PERSON_FINWT1 to PERSON_FINWT50 the jackknife replicate
+        weights, and VAR_STRATUM and VAR_CLUSTER the stratum and cluster for Taylor series linearization (NCI's
+        Survey Overview & Data Analysis Recommendations for this cycle). In this file VAR_STRATUM has 4 values, high- and low-minority by rural and urban areas (stored as text, 7_HR, 7_HU, 7_LR, 7_LU, where earlier cycles store numbers), VAR_CLUSTER
+        runs from 1 to 50, and PERSON_FINWT0 sums to 262.3 million (counted in the data, 2026-11-29). To combine
+        cycles, NCI's merge code makes new weights for the combined file.

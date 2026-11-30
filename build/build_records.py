@@ -123,13 +123,13 @@ MISSING = [
 RULE_MISSING = {"origin": "rule", "rule": "hints_missing_types", "rule_version": RULE_VERSION,
                 "note": "HINTS's negative codes, typed by their labels: -1 Inapplicable (skipped by design) and -2 "
                         "'Question answered in error (Commission Error)' (answered though the filter excluded the "
-                        "respondent; the answer is removed) are inap; -4 unreadable or nonconforming and -5 multiple "
+                        "respondent; the answer is removed) are inapplicable; -4 unreadable or nonconforming and -5 multiple "
                         "responses are uncodeable; -6 'Filter Missing' (the filter question was left blank, so it isn't "
-                        "known whether the item applied) is inap or skipped; -7 'Web partial - Question Never Seen' "
-                        "(a web respondent stopped before reaching it) is not_asked; -9 'Not Ascertained' is skipped: "
+                        "known whether the item applied) is inapplicable or skipped; -7 'Web partial - Question Never Seen' "
+                        "(a web respondent stopped before reaching it) is not asked; -9 'Not Ascertained' is skipped: "
                         "HINTS is self-administered, so an item left blank was skipped by the respondent. Stata's "
                         "system missing '.', where the codebook lists it with a reason ('Non-web case', 'Not sampled "
-                        "for nonresponse follow-up'), is inap."}
+                        "for nonresponse follow-up'), is inapplicable."}
 RULE_SPLIT = {"origin": "rule", "rule": "hints_label_split", "rule_version": RULE_VERSION,
               "note": "The codebook's Variable Label is the item number and the question ('A1. Have you ever ...'); "
                       "the rule splits them at the first '. '."}
