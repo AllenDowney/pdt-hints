@@ -35,7 +35,7 @@ terms:
     Controlled-access HINTS files (HINTS-SEER, the data linkage projects) need approval and aren't
     used here.
   basis: >
-    The public-use files and their documentation are NCI's publications, which works of the US
+    The public-use files and their documentation are NCI's publications, and works of the US
     government are not protected by copyright (17 U.S.C. 105); NCI's reuse policy says text in NCI
     products may be reused with credit to NCI, and the download page states no restriction on
     redistribution, so the data, the documentation and pdt-hints's records of them may be shared,
@@ -86,11 +86,12 @@ releases:
       note: >
         PERSON_FINWT0 is the final sample weight, PERSON_FINWT1 to PERSON_FINWT50 the jackknife replicate
         weights, and VAR_STRATUM and VAR_CLUSTER the stratum and cluster for Taylor series linearization (NCI's
-        Survey Overview & Data Analysis Recommendations for this cycle). In this file VAR_STRATUM has 2 values, high- and low-minority areas (stored as 1 and 2), VAR_CLUSTER
+        Survey Overview & Data Analysis Recommendations for this cycle). In this file VAR_STRATUM has 2 values, high- and low-minority areas, stored as 1 and 2 (the codebook prints them as 5_4_HM and 5_4_LM), VAR_CLUSTER
         runs from 1 to 50, and PERSON_FINWT0 sums to 253.8 million (counted in the data, 2026-11-29). To combine
         cycles, NCI's merge code makes new weights for the combined file.
   - id: "hints6"
     label: "HINTS 6 (2022), updated August 2025"
+    note: "APP_REGION in this file disagrees with its codebook: the codebook prints A for Appalachia and a blank for Non-Appalachia, while the Stata file stores 1 and -9, with value labels 1 'Appalachia' and -9 'Non-Appalachia'. pdt-hints follows the file, so -9 here is a valid answer, not NCI's 'Not Ascertained' code; recoding every negative value to missing would drop the 5,932 Non-Appalachian respondents (checked 2026-11-30)."
     status: current
     sources: [hints6-stata]
     design:
@@ -104,7 +105,7 @@ releases:
       note: >
         PERSON_FINWT0 is the final sample weight, PERSON_FINWT1 to PERSON_FINWT50 the jackknife replicate
         weights, and VAR_STRATUM and VAR_CLUSTER the stratum and cluster for Taylor series linearization (NCI's
-        Survey Overview & Data Analysis Recommendations for this cycle). In this file VAR_STRATUM has 4 values, high- and low-minority by rural and urban areas (stored as 1 to 4), VAR_CLUSTER
+        Survey Overview & Data Analysis Recommendations for this cycle). In this file VAR_STRATUM has 4 values, high- and low-minority by rural and urban areas, stored as 1 to 4 (the codebook prints them as 6_HR, 6_HU, 6_LR and 6_LU), VAR_CLUSTER
         runs from 1 to 50, and PERSON_FINWT0 sums to 258.4 million (counted in the data, 2026-11-29). To combine
         cycles, NCI's merge code makes new weights for the combined file.
   - id: "hints7"
@@ -122,6 +123,6 @@ releases:
       note: >
         PERSON_FINWT0 is the final sample weight, PERSON_FINWT1 to PERSON_FINWT50 the jackknife replicate
         weights, and VAR_STRATUM and VAR_CLUSTER the stratum and cluster for Taylor series linearization (NCI's
-        Survey Overview & Data Analysis Recommendations for this cycle). In this file VAR_STRATUM has 4 values, high- and low-minority by rural and urban areas (stored as text, 7_HR, 7_HU, 7_LR, 7_LU, where earlier cycles store numbers), VAR_CLUSTER
+        Survey Overview & Data Analysis Recommendations for this cycle). In this file VAR_STRATUM has 4 values, high- and low-minority by rural and urban areas (stored as text, 7_HR, 7_HU, 7_LR, 7_LU; the earlier cycles' files store numbers, which their codebooks print as text codes), VAR_CLUSTER
         runs from 1 to 50, and PERSON_FINWT0 sums to 262.3 million (counted in the data, 2026-11-29). To combine
         cycles, NCI's merge code makes new weights for the combined file.

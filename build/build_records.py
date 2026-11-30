@@ -109,25 +109,27 @@ def parse_codebook(text):
 
 # ---------------------------------------------------------------- rules
 
-# Rule hints_missing_types: HINTS's negative codes, typed by their labels. HINTS is
-# self-administered (mail and web), so an item left blank is `skipped`.
+# Rule hints_missing_types (0.2): HINTS's negative codes, typed by their labels, as NCI's
+# methodology reports define them. 0.2: -9 is no_answer ("no response was recorded"), not skipped:
+# some -9s come from NCI's editing, not a respondent leaving an item blank.
 MISSING = [
     (-1, r"^inapplicable", ["inap"]),
     (-2, r"^question answered", ["inap"]),
     (-4, r"^(unreadable|non-?conforming)", ["uncodeable"]),
     (-5, r"^multiple responses", ["uncodeable"]),
-    (-6, r"^missing data \(filter", ["inap", "skipped"]),
+    (-6, r"^missing data \(filter", ["inap", "no_answer"]),
     (-7, r"^missing data \(web", ["not_asked"]),
-    (-9, r"^missing (data|value)", ["skipped"]),
+    (-9, r"^missing (data|value)", ["no_answer"]),
 ]
-RULE_MISSING = {"origin": "rule", "rule": "hints_missing_types", "rule_version": RULE_VERSION,
+RULE_MISSING = {"origin": "rule", "rule": "hints_missing_types", "rule_version": "0.2",
                 "note": "HINTS's negative codes, typed by their labels: -1 Inapplicable (skipped by design) and -2 "
                         "'Question answered in error (Commission Error)' (answered though the filter excluded the "
                         "respondent; the answer is removed) are inapplicable; -4 unreadable or nonconforming and -5 multiple "
                         "responses are uncodeable; -6 'Filter Missing' (the filter question was left blank, so it isn't "
-                        "known whether the item applied) is inapplicable or skipped; -7 'Web partial - Question Never Seen' "
-                        "(a web respondent stopped before reaching it) is not asked; -9 'Not Ascertained' is skipped: "
-                        "HINTS is self-administered, so an item left blank was skipped by the respondent. Stata's "
+                        "known whether the item applied) is inapplicable or no answer; -7 'Web partial - Question Never Seen' "
+                        "(a web respondent stopped before reaching it) is not asked; -9 'Not Ascertained' is no answer: NCI's "
+                        "methodology report defines it as a question that \"should have been answered, but no response "
+                        "was recorded\", and its history document shows some -9s come from editing. Stata's "
                         "system missing '.', where the codebook lists it with a reason ('Non-web case', 'Not sampled "
                         "for nonresponse follow-up'), is inapplicable."}
 RULE_SPLIT = {"origin": "rule", "rule": "hints_label_split", "rule_version": RULE_VERSION,
