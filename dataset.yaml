@@ -12,7 +12,7 @@ publisher:
 url: "https://hints.cancer.gov/"
 description: "HINTS is the National Cancer Institute's cross-sectional survey of US adults about how they find and use health and cancer information, how they see cancer risk, and what they know and do about their health. NCI has fielded it every few years since 2003, and every two years since HINTS 6 (2022); its population is adults aged 18 and older in the civilian noninstitutionalized population, who answer on paper by mail (HINTS 5, Cycle 4, in 2020) or on paper or the web (HINTS 6 and 7)."
 citation: "National Cancer Institute, Health Information National Trends Survey (HINTS), [cycle, such as HINTS 7] ([year fielded]) public-use dataset, https://hints.cancer.gov/."
-citation_note: "NCI gives none; it asks to be credited as the source (its reuse policy), and this is one way to do that"
+citation_note: "NCI gives none; its reuse policy, which covers the text of NCI's products, asks to credit NCI as the source, and this is one way to do that"
 # Terms are decided by a person, never by an agent or this template (STANDARD.md §8).
 # Quote what the terms pages say in `summary`, then have a person set each field
 # to ship or build-only and fill reviewed_by and reviewed_on. `unknown` blocks
@@ -28,7 +28,8 @@ terms:
     not attempt to learn the identity of any person whose data are contained in the supplied
     file(s)"; and, if an identity is discovered inadvertently, don't use it, notify
     ncihints@mail.nih.gov, and tell no one else. The page says nothing about redistributing the
-    files. NCI's reuse policy (cancer.gov/policies/copyright-reuse) says: "Unless otherwise
+    files. It also asks analysts to "pay particular attention to the standard error and coefficient of
+    variation (relative standard error)" of their estimates and to report them. NCI's reuse policy (cancer.gov/policies/copyright-reuse) says: "Unless otherwise
     indicated, all text within National Cancer Institute (NCI) products is free of copyright and may
     be reused without our permission. Credit the National Cancer Institute as the source."
     Controlled-access HINTS files (HINTS-SEER, the data linkage projects) need approval and aren't
@@ -65,7 +66,10 @@ design:
     standard errors by jackknife replication; VAR_STRATUM and VAR_CLUSTER are the stratum and cluster
     for Taylor series linearization instead. To combine two cycles, NCI's merge code makes a new final
     weight and 100 new replicate weights (the HINTS 7 overview, "Merging HINTS Survey Iterations"), so
-    each cycle's own weights aren't for a stacked file.
+    each cycle's own weights aren't for a stacked file. The overview says the replicate weights "compute
+    the correct variance estimates" and that Taylor series, which doesn't reflect the raking of the weights,
+    tends to give larger standard errors; with the replicate weights a single cycle has 49 denominator
+    degrees of freedom, and 49 times the number of cycles merged.
 releases:
   - id: "hints5-cycle4"
     label: "HINTS 5, Cycle 4 (2020), updated February 2025"
