@@ -18,6 +18,8 @@ What the sources say is quoted in [`dataset.yaml`](dataset.yaml).
 
 ## How to get the data
 
+Start with [`USING.md`](USING.md): install the shared library and `load` variables by name, every release stacked, with a report of where each column came from.
+
 The files are listed in [`sources.yaml`](sources.yaml), with where to get each and its checksum: one zip per cycle from the [download page](https://hints.cancer.gov/data/download-data.aspx), holding the Stata file and the documentation. `make download ARGS=--accept-terms` fetches them. The build reads each codebook as text: unzip the zips into `data/interim/` and run `pdftotext -layout` on each `* Public Codebook.pdf`.
 
 ## How to use the metadata
