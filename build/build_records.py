@@ -328,19 +328,21 @@ def hints_role(rec, spec, design):
       categorize responses given to question D3")."""
     name = rec["name"].upper()
     named, prefixes = design
+    rule = {"origin": "rule", "rule": "hints_role", "rule_version": RULE_VERSION}
     if rec.get("measure") == "identifier":
-        return "identifier"
+        return "identifier", {**rule, "note": "The household ID, the file's key."}
     if name in named:
-        return named[name]
+        return named[name], {**rule, "note": "Named in dataset.yaml's design."}
     if any(re.fullmatch(re.escape(p) + r"\d+", name) for p in prefixes):
-        return "design"
+        return "design", {**rule, "note": "A replicate weight named by dataset.yaml's design.replicates."}
     if rec.get("questions") or ITEM_LABEL.match(rec.get("label") or ""):
-        return "answer"
+        return "answer", {**rule, "note": "The codebook gives the question, or its label starts with the item number."}
     if DERIVED_LABEL.search(rec.get("label") or ""):
-        return "recode"
+        return "recode", {**rule, "note": "NCI's label says it's derived, a recode, imputed, a scale or a score."}
     hand = (spec.get("roles") or {}).get(name)
     if hand:
-        return hand
+        return hand, {"origin": "hand", "author": "Claude (PublicDataToolkit Task 82)", "date": "2026-12-02",
+                      "note": spec["role_notes"][hand].strip()}
     raise SystemExit(f"hints_role: no rule or hand role for {rec['release']} {rec['name']}; add it to slice.yaml's roles")
 
 
@@ -378,7 +380,7 @@ def main():
                 rec["provenance"]["fields"]["measure"] = {"origin": "hand", "author": m["author"],
                                                          "date": m["date"], "note": m["note"]}
         for rec in recs:
-            rec["role"] = hints_role(rec, spec, design)
+            rec["role"], rec["provenance"]["fields"]["role"] = hints_role(rec, spec, design)
         write_jsonl(META / "releases" / release / "variables.jsonl", recs)
         all_records += recs
         del frame
