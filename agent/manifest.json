@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.2.15",
+ "pdt_version": "0.3.1",
  "inputs_sha256": "68525409f8b250f23fa355c0cd447134c0ec0ab9c2cce2f789b31316231fc5d5",
- "generator_sha256": "ef7c7df8b70c95d45792d6ad99e229093f75c627052a969f8c0c18056666a868",
+ "generator_sha256": "d27c38ec0f40c9aba200f8104e340ebfaf0785692f2a9cbc03f2b4658b5f77d0",
  "dataset": "hints",
  "max_tokens": 20000,
  "shards": [
@@ -64,7 +64,7 @@
      "path": "shards/table/hints5-cycle4.part7.jsonl",
      "form": "jsonl",
      "variables": 71,
-     "tokens": 18959
+     "tokens": 18958
     },
     {
      "path": "shards/table/hints5-cycle4.part8.jsonl",
@@ -157,7 +157,7 @@
      "path": "shards/table/hints6.part9.jsonl",
      "form": "jsonl",
      "variables": 16,
-     "tokens": 14071
+     "tokens": 14070
     },
     {
      "path": "shards/table/hints6.part1.txt",
@@ -208,7 +208,7 @@
      "path": "shards/table/hints7.part3.jsonl",
      "form": "jsonl",
      "variables": 47,
-     "tokens": 19268
+     "tokens": 19267
     },
     {
      "path": "shards/table/hints7.part4.jsonl",
@@ -296,7 +296,7 @@
      "path": "shards/scale/yes-no.part1.jsonl",
      "form": "jsonl",
      "variables": 62,
-     "tokens": 19525
+     "tokens": 19524
     },
     {
      "path": "shards/scale/yes-no.part2.jsonl",
@@ -308,7 +308,7 @@
      "path": "shards/scale/yes-no.part3.jsonl",
      "form": "jsonl",
      "variables": 36,
-     "tokens": 11877
+     "tokens": 11876
     },
     {
      "path": "shards/scale/yes-no.txt",
@@ -324,7 +324,7 @@
   {
    "path": "variables.part1.txt",
    "variables": 373,
-   "tokens": 19177
+   "tokens": 19176
   },
   {
    "path": "variables.part2.txt",
