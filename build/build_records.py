@@ -17,6 +17,8 @@ Where each field comes from (STANDARD.md §3):
 - missing types: rule hints_missing_types, from the negative codes' labels
 - storage type, availability counts: the data file
 - scale signatures: the shared library's rule (pdt.derived)
+- role: rule hints_role (the key, dataset.yaml's design, question text or an item number, NCI's "derived" and
+  "recode" labels), else build/slice.yaml's `roles` (hand, with `role_notes`)
 
 C3 (coverage), C4 (codes in the data the codebook doesn't list) and C5 (the codebook's counts
 against the data) run here and go to build/report.md.
@@ -295,8 +297,56 @@ def build_record(release, year, entry, col, source, codebook_path, stata_labels=
     return rec, report
 
 
+def design_roles():
+    """({NAME: role} for the design's weights, strata and PSUs, the replicate weights' prefix), from dataset.yaml."""
+    ds = yaml.safe_load((ROOT / "dataset.yaml").read_text())
+    named, prefixes = {}, set()
+    for d in [ds.get("design") or {}] + [r.get("design") or {} for r in ds.get("releases") or []]:
+        for w in d.get("weights") or []:
+            named[(w if isinstance(w, str) else w["name"]).upper()] = "weight"
+        for k in ("strata", "psu"):
+            for v in [d[k]] if isinstance(d.get(k), str) else d.get(k) or []:
+                named[v.upper()] = "design"
+        rep = d.get("replicates") or {}
+        for v in rep.get("variables") or []:
+            named[v.upper()] = "design"
+        if rep.get("prefix"):
+            prefixes.add(rep["prefix"].upper())
+    return named, prefixes
+
+
+DERIVED_LABEL = re.compile(r"derived|recode|imputed|\bscale\b|score|composite|categoriz", re.I)
+ITEM_LABEL = re.compile(r"^[A-Z]\d+[A-Z]?\.\s*\S")
+
+
+def hints_role(rec, spec, design):
+    """The record's role (STANDARD.md §4.1), by rule hints_role, else from slice.yaml's `roles` (hand):
+    - identifier: measure identifier (HHID); weight and design: dataset.yaml's design (the weight, the variance
+      stratum and cluster, and the replicate weights PERSON_FINWT1 to 50);
+    - answer: question text, or a label that starts with the instrument's item number ("J6A. IN YOUR OPINION");
+    - recode: NCI's label says it's derived, a recode, imputed, a scale or score ("Derived variable to
+      categorize responses given to question D3")."""
+    name = rec["name"].upper()
+    named, prefixes = design
+    if rec.get("measure") == "identifier":
+        return "identifier"
+    if name in named:
+        return named[name]
+    if any(re.fullmatch(re.escape(p) + r"\d+", name) for p in prefixes):
+        return "design"
+    if rec.get("questions") or ITEM_LABEL.match(rec.get("label") or ""):
+        return "answer"
+    if DERIVED_LABEL.search(rec.get("label") or ""):
+        return "recode"
+    hand = (spec.get("roles") or {}).get(name)
+    if hand:
+        return hand
+    raise SystemExit(f"hints_role: no rule or hand role for {rec['release']} {rec['name']}; add it to slice.yaml's roles")
+
+
 def main():
     spec = yaml.safe_load((ROOT / "build" / "slice.yaml").read_text())
+    design = design_roles()
     report, coverage, all_records = [], [], []
     for release, rel in spec["releases"].items():
         cb_path = f"{rel['dir']}/{rel['codebook']}"
@@ -327,6 +377,8 @@ def main():
                 rec["measure"] = m["measure"]
                 rec["provenance"]["fields"]["measure"] = {"origin": "hand", "author": m["author"],
                                                          "date": m["date"], "note": m["note"]}
+        for rec in recs:
+            rec["role"] = hints_role(rec, spec, design)
         write_jsonl(META / "releases" / release / "variables.jsonl", recs)
         all_records += recs
         del frame

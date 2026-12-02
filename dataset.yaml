@@ -72,6 +72,7 @@ design:
     degrees of freedom, and 49 times the number of cycles merged.
 releases:
   - id: "hints5-cycle4"
+    kind: wave
     label: "HINTS 5, Cycle 4 (2020), updated February 2025"
     status: current
     sources: [hints5-cycle4-stata]
@@ -90,6 +91,7 @@ releases:
         runs from 1 to 50, and PERSON_FINWT0 sums to 253.8 million (counted in the data, 2026-11-29). To combine
         cycles, NCI's merge code makes new weights for the combined file.
   - id: "hints6"
+    kind: wave
     label: "HINTS 6 (2022), updated August 2025"
     note: "APP_REGION in this file disagrees with its codebook: the codebook prints A for Appalachia and a blank for Non-Appalachia, while the Stata file stores 1 and -9, with value labels 1 'Appalachia' and -9 'Non-Appalachia'. pdt-hints follows the file, so -9 here is a valid answer, not NCI's 'Not Ascertained' code; recoding every negative value to missing would drop the 5,932 Non-Appalachian respondents (checked 2026-11-30)."
     status: current
@@ -109,6 +111,7 @@ releases:
         runs from 1 to 50, and PERSON_FINWT0 sums to 258.4 million (counted in the data, 2026-11-29). To combine
         cycles, NCI's merge code makes new weights for the combined file.
   - id: "hints7"
+    kind: wave
     label: "HINTS 7 (2024), updated August 2025"
     status: current
     sources: [hints7-stata]

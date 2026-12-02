@@ -51,3 +51,45 @@ measures:
     author: "Claude (PublicDataToolkit Task 81)"
     date: "2026-11-29"
     note: "The household ID: unique and never missing in each cycle's file (checked), one respondent per household."
+
+# Roles by hand (STANDARD.md §4.1), keyed by name in capitals, for the variables rule hints_role doesn't
+# place: no question text, no design or key name, no "derived"/"recode" label. Added 2026-12-02 (Task 82).
+role_notes:
+  administrative: >
+    Not asked of the respondent: NCI attaches it from the sample frame or the address (sampling stratum aside,
+    the geography codes), or records how the questionnaire was fielded (form, language, mailing, treatment
+    group, date received, follow-up and prompt flags), as the codebook's labels say.
+  recode: >
+    Computed by NCI from answers, as the codebook's labels say: BMI from weight and height ("(Weight*703)/(Height
+    in inches**2)"), the number of adults in the household reconciled from the roster ("Reconciled", "(final)").
+  answer: >
+    The respondent's answer: the label gives the instrument's text ("Are you willing to do this?").
+  design: >
+    The sampling stratum the address was drawn from (the label "Sampling Stratum"), part of the sample design;
+    the variance stratum for estimates is VAR_STRATUM.
+roles:
+  STRATUM: design
+  APP_REGION: administrative
+  DRA: administrative
+  RUC2003: administrative
+  RUC2013: administrative
+  RUC2023: administrative
+  PR_RUCA_2010: administrative
+  NCHSURCODE2013: administrative
+  CENSDIV: administrative
+  CENSREG: administrative
+  FORMTYPE: administrative
+  LANGUAGE_FLAG: administrative
+  NR_FUFLG: administrative
+  PROMPT: administrative
+  MAILNUM: administrative
+  PANDEMIC: administrative
+  UPDATEDATE: administrative
+  TREATMENT_H5C4: administrative
+  TREATMENT_H6: administrative
+  TREATMENT_H7_1: administrative
+  TREATMENT_H7_2: administrative
+  BMI: recode
+  R_HHADULTS: recode
+  HHADULTS_NUM: recode
+  COMMITMENTSTMT: answer

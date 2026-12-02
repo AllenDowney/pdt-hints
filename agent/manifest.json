@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.3.2",
- "inputs_sha256": "68525409f8b250f23fa355c0cd447134c0ec0ab9c2cce2f789b31316231fc5d5",
- "generator_sha256": "a960332552d78033c3b466d28999c233df687f01464ba183a6693141f561a91e",
+ "pdt_version": "0.4.0",
+ "inputs_sha256": "acdef890aae52a2f76c35ec4a167bf7c896922c79ca0205116100aded533f893",
+ "generator_sha256": "e843f153432dd2d3b1c42ea05ecdd7c6f08e2404597e69466196f25343d97250",
  "dataset": "hints",
  "max_tokens": 20000,
  "shards": [
@@ -28,49 +28,49 @@
      "path": "shards/table/hints5-cycle4.part1.jsonl",
      "form": "jsonl",
      "variables": 64,
-     "tokens": 19162
+     "tokens": 19473
     },
     {
      "path": "shards/table/hints5-cycle4.part2.jsonl",
      "form": "jsonl",
      "variables": 58,
-     "tokens": 19271
+     "tokens": 19532
     },
     {
      "path": "shards/table/hints5-cycle4.part3.jsonl",
      "form": "jsonl",
-     "variables": 53,
-     "tokens": 19330
+     "variables": 52,
+     "tokens": 19159
     },
     {
      "path": "shards/table/hints5-cycle4.part4.jsonl",
      "form": "jsonl",
-     "variables": 60,
-     "tokens": 19213
+     "variables": 59,
+     "tokens": 19245
     },
     {
      "path": "shards/table/hints5-cycle4.part5.jsonl",
      "form": "jsonl",
-     "variables": 57,
-     "tokens": 19479
+     "variables": 56,
+     "tokens": 19468
     },
     {
      "path": "shards/table/hints5-cycle4.part6.jsonl",
      "form": "jsonl",
-     "variables": 67,
-     "tokens": 19425
+     "variables": 66,
+     "tokens": 19434
     },
     {
      "path": "shards/table/hints5-cycle4.part7.jsonl",
      "form": "jsonl",
-     "variables": 71,
-     "tokens": 18958
+     "variables": 73,
+     "tokens": 18356
     },
     {
      "path": "shards/table/hints5-cycle4.part8.jsonl",
      "form": "jsonl",
-     "variables": 3,
-     "tokens": 1846
+     "variables": 5,
+     "tokens": 3989
     },
     {
      "path": "shards/table/hints5-cycle4.part1.txt",
@@ -108,56 +108,56 @@
     {
      "path": "shards/table/hints6.part1.jsonl",
      "form": "jsonl",
-     "variables": 63,
-     "tokens": 19235
+     "variables": 62,
+     "tokens": 19077
     },
     {
      "path": "shards/table/hints6.part2.jsonl",
      "form": "jsonl",
-     "variables": 48,
-     "tokens": 19256
+     "variables": 47,
+     "tokens": 19320
     },
     {
      "path": "shards/table/hints6.part3.jsonl",
      "form": "jsonl",
      "variables": 47,
-     "tokens": 19543
+     "tokens": 19438
     },
     {
      "path": "shards/table/hints6.part4.jsonl",
      "form": "jsonl",
-     "variables": 43,
-     "tokens": 19379
+     "variables": 42,
+     "tokens": 19044
     },
     {
      "path": "shards/table/hints6.part5.jsonl",
      "form": "jsonl",
-     "variables": 53,
-     "tokens": 19287
+     "variables": 51,
+     "tokens": 19202
     },
     {
      "path": "shards/table/hints6.part6.jsonl",
      "form": "jsonl",
-     "variables": 56,
-     "tokens": 19312
+     "variables": 55,
+     "tokens": 19348
     },
     {
      "path": "shards/table/hints6.part7.jsonl",
      "form": "jsonl",
      "variables": 53,
-     "tokens": 19456
+     "tokens": 19444
     },
     {
      "path": "shards/table/hints6.part8.jsonl",
      "form": "jsonl",
-     "variables": 98,
-     "tokens": 19323
+     "variables": 84,
+     "tokens": 19455
     },
     {
      "path": "shards/table/hints6.part9.jsonl",
      "form": "jsonl",
-     "variables": 16,
-     "tokens": 14070
+     "variables": 36,
+     "tokens": 16708
     },
     {
      "path": "shards/table/hints6.part1.txt",
@@ -195,56 +195,56 @@
     {
      "path": "shards/table/hints7.part1.jsonl",
      "form": "jsonl",
-     "variables": 64,
-     "tokens": 19233
+     "variables": 63,
+     "tokens": 19112
     },
     {
      "path": "shards/table/hints7.part2.jsonl",
      "form": "jsonl",
      "variables": 46,
-     "tokens": 19256
+     "tokens": 19479
     },
     {
      "path": "shards/table/hints7.part3.jsonl",
      "form": "jsonl",
      "variables": 47,
-     "tokens": 19267
+     "tokens": 19488
     },
     {
      "path": "shards/table/hints7.part4.jsonl",
      "form": "jsonl",
-     "variables": 53,
-     "tokens": 19533
+     "variables": 52,
+     "tokens": 19492
     },
     {
      "path": "shards/table/hints7.part5.jsonl",
      "form": "jsonl",
-     "variables": 46,
-     "tokens": 19361
+     "variables": 45,
+     "tokens": 19317
     },
     {
      "path": "shards/table/hints7.part6.jsonl",
      "form": "jsonl",
      "variables": 53,
-     "tokens": 19397
+     "tokens": 19311
     },
     {
      "path": "shards/table/hints7.part7.jsonl",
      "form": "jsonl",
-     "variables": 54,
-     "tokens": 19459
+     "variables": 53,
+     "tokens": 19551
     },
     {
      "path": "shards/table/hints7.part8.jsonl",
      "form": "jsonl",
-     "variables": 94,
-     "tokens": 17572
+     "variables": 98,
+     "tokens": 19415
     },
     {
      "path": "shards/table/hints7.part9.jsonl",
      "form": "jsonl",
      "variables": 13,
-     "tokens": 13991
+     "tokens": 14049
     },
     {
      "path": "shards/table/hints7.part1.txt",
@@ -295,20 +295,20 @@
     {
      "path": "shards/scale/yes-no.part1.jsonl",
      "form": "jsonl",
-     "variables": 62,
-     "tokens": 19524
+     "variables": 61,
+     "tokens": 19560
     },
     {
      "path": "shards/scale/yes-no.part2.jsonl",
      "form": "jsonl",
      "variables": 58,
-     "tokens": 19380
+     "tokens": 19533
     },
     {
      "path": "shards/scale/yes-no.part3.jsonl",
      "form": "jsonl",
-     "variables": 36,
-     "tokens": 11876
+     "variables": 37,
+     "tokens": 12389
     },
     {
      "path": "shards/scale/yes-no.txt",
