@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.4.2",
- "inputs_sha256": "d5c005a8f194aaa49e86d56eaceecca4087af2f71bfd995f9521cf35156d5715",
- "generator_sha256": "cc3e2a5bd255a7a81368f454d6ccdd247fbe61ac41fb959dfa1423774bb91512",
+ "pdt_version": "0.5.0",
+ "inputs_sha256": "c9b14ec830fa0de054ed003535047dd632cff6b1b22db03a0646f4217a2544a5",
+ "generator_sha256": "276a2da125e2647666ed14e612f61b59be0d6f81dacd0925714bc994e39c11ca",
  "dataset": "hints",
  "max_tokens": 20000,
  "shards": [
@@ -70,7 +70,7 @@
      "path": "shards/table/hints5-cycle4.part8.jsonl",
      "form": "jsonl",
      "variables": 9,
-     "tokens": 6435
+     "tokens": 6448
     },
     {
      "path": "shards/table/hints5-cycle4.part1.txt",
@@ -163,7 +163,7 @@
      "path": "shards/table/hints6.part10.jsonl",
      "form": "jsonl",
      "variables": 1,
-     "tokens": 480
+     "tokens": 493
     },
     {
      "path": "shards/table/hints6.part1.txt",
@@ -250,7 +250,7 @@
      "path": "shards/table/hints7.part9.jsonl",
      "form": "jsonl",
      "variables": 38,
-     "tokens": 18195
+     "tokens": 18208
     },
     {
      "path": "shards/table/hints7.part1.txt",
