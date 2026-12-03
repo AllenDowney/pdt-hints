@@ -52,6 +52,18 @@ dimensions:
   wave:
     label: "year"
     note: "One release per HINTS cycle, named as NCI names it (HINTS 7); the wave is the year the cycle was fielded. Each cycle is a separate sample of adults."
+# NCI's own rule, closely paraphrased from the HINTS 7 overview (the HINTS 6 overview gives the same for HINTS 5, Cycle 4 and HINTS 6).
+pooling:
+  text: >
+    To merge two HINTS iterations, NCI uses the Rizzo et al. (2008) method. The merged final weight is each
+    respondent's own PERSON_FINWT0 (NCI's code copies it unchanged), and there are 100 new replicate weights: replicates 1 to 50
+    are the first iteration's PERSON_FINWT1 to PERSON_FINWT50 for its respondents and PERSON_FINWT0 for the
+    second iteration's; replicates 51 to 100 are PERSON_FINWT0 for the first iteration's respondents and the
+    second iteration's PERSON_FINWT1 to PERSON_FINWT50 for its own. Analyze with the jackknife and 98
+    denominator degrees of freedom (49 × 2; NCI's SAS example sets jkcoefs = 0.98). An analysis of more
+    iterations uses 50 × k replicate weights and 49 × k degrees of freedom, for k iterations.
+  source: hints7-stata
+  location: "HINTS 7 Survey Overview & Data Analysis Recommendations, in the zip: Denominator Degrees of Freedom, and Merging HINTS Survey Iterations (pp. 53-59)"
 design:
   weights: [PERSON_FINWT0]
   strata: VAR_STRATUM

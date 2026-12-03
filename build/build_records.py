@@ -19,6 +19,8 @@ Where each field comes from (STANDARD.md §3):
 - scale signatures: the shared library's rule (pdt.derived)
 - role: rule hints_role (the key, dataset.yaml's design, question text or an item number, NCI's "derived" and
   "recode" labels), else build/slice.yaml's `roles` (hand, with `role_notes`)
+- imputed: rule hints_imputed, where NCI's codebook label says the variable is imputed
+  (IncomeRanges_IMP: "Imputed IncomeRanges variable via PROC HOTDECK in SUDAAN")
 
 C3 (coverage), C4 (codes in the data the codebook doesn't list) and C5 (the codebook's counts
 against the data) run here and go to build/report.md.
@@ -315,6 +317,8 @@ def design_roles():
     return named, prefixes
 
 
+# NCI's label for an imputed variable: "-->IncomeRanges_IMP. Imputed IncomeRanges variable via PROC HOTDECK ..."
+IMPUTED_LABEL = re.compile(r"\bImputed\b")
 DERIVED_LABEL = re.compile(r"derived|recode|imputed|\bscale\b|score|composite|categoriz", re.I)
 ITEM_LABEL = re.compile(r"^[A-Z]\d+[A-Z]?\.\s*\S")
 
@@ -381,6 +385,13 @@ def main():
                                                          "date": m["date"], "note": m["note"]}
         for rec in recs:
             rec["role"], rec["provenance"]["fields"]["role"] = hints_role(rec, spec, design)
+            if IMPUTED_LABEL.search(rec.get("label") or ""):
+                rec["imputed"] = True
+                rec["provenance"]["fields"]["imputed"] = {
+                    "origin": "rule", "rule": "hints_imputed", "rule_version": RULE_VERSION,
+                    "note": "NCI's codebook label says the variable is imputed; each cycle's Survey Overview & Data "
+                            "Analysis Recommendations says IncomeRanges was imputed for missing data by weighted "
+                            "sequential hot deck (SUDAAN PROC HOTDECK)."}
         write_jsonl(META / "releases" / release / "variables.jsonl", recs)
         all_records += recs
         del frame
